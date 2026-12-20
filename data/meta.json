@@ -80,6 +80,116 @@
    }
   },
   {
+   "key": "hs_english",
+   "label": "High school English (EOC)",
+   "unit": "pct",
+   "decimals": 1,
+   "better": "up",
+   "about": "Percent of high school English end-of-course tests scoring at the top two levels, all English courses combined.",
+   "note": "Through 2021 the top two levels were 'On Track' and 'Mastered'. From 2022 they are 'Met' and 'Exceeded Expectations'. There was no state testing in spring 2020. The 2017-18 file counts about 193,000 tests and the 2018-19 file about 142,000, so the mix of courses changed between those years.",
+   "breaks": [
+    {
+     "year": 2020,
+     "label": "No testing (COVID)"
+    },
+    {
+     "year": 2022,
+     "label": "Level labels change",
+     "rebase": true
+    }
+   ],
+   "sources": {
+    "2018": "district_release_file_suppressed_2018.xlsx",
+    "2019": "district_release_file_suppressed_2019.xlsx",
+    "2021": "district_release_file_suppressed_2021.xlsx",
+    "2022": "district_release_file_suppressed_2022.xlsx",
+    "2023": "district_release_file_suppressed_2023.xlsx",
+    "2024": "district_release_file_suppressed_2024.xlsx",
+    "2025": "district_release_file_suppressed_2025.xlsx"
+   }
+  },
+  {
+   "key": "hs_math",
+   "label": "High school math (EOC)",
+   "unit": "pct",
+   "decimals": 1,
+   "better": "up",
+   "about": "Percent of high school math end-of-course tests scoring at the top two levels, all math courses combined.",
+   "note": "Through 2021 the top two levels were 'On Track' and 'Mastered'. From 2022 they are 'Met' and 'Exceeded Expectations'. There was no state testing in spring 2020.",
+   "breaks": [
+    {
+     "year": 2020,
+     "label": "No testing (COVID)"
+    },
+    {
+     "year": 2022,
+     "label": "Level labels change",
+     "rebase": true
+    }
+   ],
+   "sources": {
+    "2018": "district_release_file_suppressed_2018.xlsx",
+    "2019": "district_release_file_suppressed_2019.xlsx",
+    "2021": "district_release_file_suppressed_2021.xlsx",
+    "2022": "district_release_file_suppressed_2022.xlsx",
+    "2023": "district_release_file_suppressed_2023.xlsx",
+    "2024": "district_release_file_suppressed_2024.xlsx",
+    "2025": "district_release_file_suppressed_2025.xlsx"
+   }
+  },
+  {
+   "key": "biology",
+   "label": "Biology I (EOC)",
+   "unit": "pct",
+   "decimals": 1,
+   "better": "up",
+   "about": "Percent of Biology I end-of-course tests scoring at the top two levels.",
+   "note": "Biology I appears in the release files from 2020-21. Earlier files report a combined high school science figure, which is not shown here. From 2022 the top two levels are 'Met' and 'Exceeded Expectations'.",
+   "breaks": [
+    {
+     "year": 2022,
+     "label": "Level labels change",
+     "rebase": true
+    }
+   ],
+   "sources": {
+    "2021": "district_release_file_suppressed_2021.xlsx",
+    "2022": "district_release_file_suppressed_2022.xlsx",
+    "2023": "district_release_file_suppressed_2023.xlsx",
+    "2024": "district_release_file_suppressed_2024.xlsx",
+    "2025": "district_release_file_suppressed_2025.xlsx"
+   }
+  },
+  {
+   "key": "us_history",
+   "label": "US History (EOC)",
+   "unit": "pct",
+   "decimals": 1,
+   "better": "up",
+   "about": "Percent of US History end-of-course tests scoring at the top two levels.",
+   "note": "Through 2021 the top two levels were 'On Track' and 'Mastered'. From 2022 they are 'Met' and 'Exceeded Expectations'. There was no state testing in spring 2020.",
+   "breaks": [
+    {
+     "year": 2020,
+     "label": "No testing (COVID)"
+    },
+    {
+     "year": 2022,
+     "label": "Level labels change",
+     "rebase": true
+    }
+   ],
+   "sources": {
+    "2018": "district_release_file_suppressed_2018.xlsx",
+    "2019": "district_release_file_suppressed_2019.xlsx",
+    "2021": "district_release_file_suppressed_2021.xlsx",
+    "2022": "district_release_file_suppressed_2022.xlsx",
+    "2023": "district_release_file_suppressed_2023.xlsx",
+    "2024": "district_release_file_suppressed_2024.xlsx",
+    "2025": "district_release_file_suppressed_2025.xlsx"
+   }
+  },
+  {
    "key": "chronic_absent",
    "label": "Chronic absenteeism",
    "unit": "pct",
@@ -174,12 +284,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -202,12 +316,16 @@
    "last": 2025,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -217,10 +335,14 @@
    "last": 2025,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "enrollment",
     "grad_rate",
-    "tvaas"
+    "hs_english",
+    "hs_math",
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -230,12 +352,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -245,12 +371,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -273,12 +403,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -288,12 +422,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -316,11 +454,15 @@
    "last": 2025,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -330,12 +472,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -345,12 +491,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -360,12 +510,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -375,12 +529,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -390,12 +548,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -405,12 +567,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -420,12 +586,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -445,12 +615,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -460,12 +634,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -475,12 +653,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -490,12 +672,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -505,11 +691,15 @@
    "last": 2025,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -519,12 +709,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -547,12 +741,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -562,12 +760,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -577,12 +779,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -592,12 +798,16 @@
    "last": 2025,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -607,12 +817,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -622,12 +836,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -650,12 +868,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -665,12 +887,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -680,8 +906,11 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "tvaas"
    ]
   },
@@ -692,12 +921,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -707,12 +940,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -722,12 +959,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -737,12 +978,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -765,12 +1010,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -780,12 +1029,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -795,12 +1048,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -810,12 +1067,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -838,12 +1099,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -853,12 +1118,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -868,12 +1137,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -883,12 +1156,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -898,12 +1175,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -913,12 +1194,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -928,12 +1213,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -943,12 +1232,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -958,12 +1251,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -973,12 +1270,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -988,12 +1289,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1003,12 +1308,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1018,12 +1327,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1033,12 +1346,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1048,12 +1365,16 @@
    "last": 2025,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1063,12 +1384,16 @@
    "last": 2025,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1078,12 +1403,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1093,12 +1422,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1108,12 +1441,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1123,12 +1460,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1138,12 +1479,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1153,12 +1498,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1168,12 +1517,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1183,12 +1536,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1198,12 +1555,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1213,12 +1574,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1228,12 +1593,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1243,12 +1612,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1258,12 +1631,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1272,12 +1649,16 @@
    "first": 2015,
    "last": 2026,
    "metrics": [
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1287,12 +1668,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1302,12 +1687,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1330,12 +1719,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1345,12 +1738,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1373,12 +1770,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1388,12 +1789,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1403,12 +1808,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1418,12 +1827,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1446,12 +1859,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1461,12 +1878,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1476,12 +1897,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1491,12 +1916,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1506,12 +1935,16 @@
    "last": 2025,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1521,12 +1954,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1536,12 +1973,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1551,12 +1992,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1566,12 +2011,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1581,11 +2030,15 @@
    "last": 2025,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1595,12 +2048,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1610,12 +2067,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1625,12 +2086,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1640,12 +2105,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1655,12 +2124,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1696,12 +2169,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1711,12 +2188,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1726,12 +2207,16 @@
    "last": 2025,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1741,12 +2226,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1769,12 +2258,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1784,12 +2277,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1799,12 +2296,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1814,12 +2315,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1829,12 +2334,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1844,12 +2353,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1859,12 +2372,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1874,12 +2391,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1902,12 +2423,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1917,12 +2442,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1932,12 +2461,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1947,12 +2480,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1962,11 +2499,15 @@
    "last": 2025,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1976,12 +2517,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -1991,12 +2536,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -2006,12 +2555,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -2021,12 +2574,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -2049,12 +2606,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -2063,12 +2624,16 @@
    "first": 2015,
    "last": 2025,
    "metrics": [
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -2078,9 +2643,12 @@
    "last": 2025,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
+    "hs_english",
+    "hs_math",
     "math_3_8",
     "tvaas"
    ]
@@ -2092,11 +2660,15 @@
    "last": 2021,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -2106,12 +2678,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -2121,12 +2697,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -2136,12 +2716,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -2151,12 +2735,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -2166,12 +2754,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -2181,12 +2773,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -2196,12 +2792,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -2210,10 +2810,13 @@
    "first": 2025,
    "last": 2026,
    "metrics": [
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
     "tvaas"
    ]
@@ -2225,12 +2828,16 @@
    "last": 2025,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -2240,12 +2847,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -2255,12 +2866,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -2270,12 +2885,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -2285,12 +2904,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -2300,12 +2923,16 @@
    "last": 2025,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -2327,12 +2954,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -2342,12 +2973,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   },
   {
@@ -2357,12 +2992,16 @@
    "last": 2026,
    "metrics": [
     "act_composite",
+    "biology",
     "chronic_absent",
     "ela_3_8",
     "enrollment",
     "grad_rate",
+    "hs_english",
+    "hs_math",
     "math_3_8",
-    "tvaas"
+    "tvaas",
+    "us_history"
    ]
   }
  ]

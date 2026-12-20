@@ -10,7 +10,7 @@
   var PEER_VARS = ["--s-p1", "--s-p2", "--s-p3"];
   var NS = "http://www.w3.org/2000/svg";
   var VIEWS = ["districts", "schools", "district-rankings", "school-rankings"];
-  var MIN_KEYS = { ela_3_8: 1, math_3_8: 1, chronic_absent: 1, grad_rate: 1 };
+  var MIN_KEYS = { ela_3_8: 1, math_3_8: 1, hs_english: 1, hs_math: 1, biology: 1, us_history: 1, chronic_absent: 1, grad_rate: 1 };
   var HEAD = {
     "districts": ["A district's public numbers, year by year", "Pick any Tennessee district to see how its enrollment, test results, attendance, ACT scores, graduation rate and growth have moved over time. Add up to three other districts to compare. Every number comes from the Tennessee Department of Education's public data downloads."],
     "schools": ["A school's public numbers, year by year", "Pick any Tennessee school to see how its enrollment, test results, attendance, graduation rate and growth have moved over time. Add up to three schools from anywhere in the state to compare. Every number comes from the Tennessee Department of Education's public data downloads."],
@@ -455,6 +455,11 @@
       var list = seriesData(m, list0);
       var main = list.find(function (s) { return s.kind === "main"; });
       var st = list.find(function (s) { return s.kind === "state"; });
+      // on a school page, skip measures none of the chosen schools has (an elementary school has no EOC results)
+      var any = list.some(function (s) { return s.kind !== "state" && (Object.keys(s.data).length || Object.keys(s.flags || {}).length); });
+      var hasPick = list.some(function (s) { return s.kind !== "state"; });
+      m._el.panel.hidden = view === "schools" && hasPick && !any;
+      if (m._el.panel.hidden) return;
       m._el.take.textContent = takeaway(m, main, st);
       drawChart(m, list);
       drawTable(m, list);
@@ -555,7 +560,7 @@
     if (m.unit === "level") dir += " Many share each level, so ties are common.";
     $("ranksum").textContent = rows.length.toLocaleString("en-US") + " " + noun + where + " ranked. " + dir + (st != null ? " Tennessee: " + fmt(m, st) + "." : "");
     var note = m.about;
-    var unit = { ela_3_8: "tests", math_3_8: "tests", chronic_absent: "students", grad_rate: "students in the graduating class" }[m.key];
+    var unit = { chronic_absent: "students", grad_rate: "students in the graduating class" }[m.key] || "tests";
     if (nBound) note += " The state publishes some results only as a range, such as under 5% or over 99%. Those " + noun + " share a rank.";
     if (hiddenN) note += " Not ranked: " + hiddenN + " " + (hiddenN === 1 ? noun.slice(0, -1) : noun) + " whose figure the state hid.";
     if (dropped) note += " Left out: " + dropped + " " + (dropped === 1 ? noun.slice(0, -1) : noun) + " with fewer than " + MIN_N + " " + unit + ".";
