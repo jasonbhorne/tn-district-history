@@ -85,7 +85,7 @@
     find: function (id) { return store.sindex[id]; },
     path: function (id) { return "data/s/" + id + ".json"; },
     legend: function (e) { return e.name + " (" + e.dn + ")"; },
-    link: function (e) { return "?v=schools&s=" + e.id; },
+    link: function (e) { return "?v=schools&sc=" + e.id; },   // not "s": GA4 logs that as a site search
     sel: function () { return sel.schools; }
   };
   function hmode() { return view === "schools" ? SCH : DIS; }
@@ -112,7 +112,7 @@
   function readURL() {
     var q = new URLSearchParams(location.search);
     view = VIEWS.indexOf(q.get("v")) >= 0 ? q.get("v") : "districts";
-    raw = { d: q.get("d"), p: q.get("p"), s: q.get("s"), sp: q.get("sp"), m: q.get("m"), y: q.get("y"), dist: q.get("dist"), all: q.get("all") };
+    raw = { d: q.get("d"), p: q.get("p"), s: q.get("sc") || q.get("s"), sp: q.get("sp"), m: q.get("m"), y: q.get("y"), dist: q.get("dist"), all: q.get("all") };
   }
   function applyRaw() {
     // resolve URL values once the lists they refer to are loaded
@@ -137,7 +137,7 @@
     var q = new URLSearchParams();
     if (view !== "districts") q.set("v", view);
     if (view === "districts") { var S = sel.districts; if (S.main) q.set("d", S.main); if (S.peers.length) q.set("p", S.peers.join(",")); }
-    if (view === "schools") { var T = sel.schools; if (T.main) q.set("s", T.main); if (T.peers.length) q.set("sp", T.peers.join(",")); }
+    if (view === "schools") { var T = sel.schools; if (T.main) q.set("sc", T.main); if (T.peers.length) q.set("sp", T.peers.join(",")); }
     if (view.indexOf("rankings") > 0) {
       if (rk.m) q.set("m", rk.m); if (rk.y) q.set("y", rk.y);
       if (view === "school-rankings") { if (rk.dist) q.set("dist", rk.dist); if (!rk.min) q.set("all", "1"); }
