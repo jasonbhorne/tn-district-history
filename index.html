@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tennessee District History</title>
 <!-- Google Analytics: jasonhorne.org GA4 stream (property 524969501). Visits report under hostname jasonbhorne.github.io. -->
@@ -66,7 +67,7 @@ table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
 th{font-weight:400;font-size:11px;letter-spacing:.08em;text-transform:uppercase;text-align:right;color:var(--muted);padding:0 8px 6px;border-bottom:1px solid var(--line)}
 td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
 th:first-child,td:first-child,th:last-child,td:last-child{text-align:left}
-td:last-child{color:var(--muted);font-size:11px;word-break:break-all}
+.chart .tablewrap td:last-child{color:var(--muted);font-size:11px;word-break:break-all}
 .tablewrap{overflow-x:auto}
 .about p{max-width:80ch;color:var(--muted);font-size:15px;margin:8px 0}
 .about p:last-child{margin-bottom:0}
@@ -81,47 +82,117 @@ td:last-child{color:var(--muted);font-size:11px;word-break:break-all}
 @keyframes rise{to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.reveal{animation:none;opacity:1;transform:none}}
 
+
+.inp{font:400 16px var(--body);color:var(--text);min-height:44px;padding:0 40px 0 14px;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235d655e' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 16px center;appearance:none;width:100%}
+.inp{background-image:none;padding-right:14px}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin:0 0 32px;padding:5px;background:var(--tint);border-radius:999px;width:max-content;max-width:100%;scrollbar-width:none}
+.tabs a{display:flex;align-items:center;flex:none;min-height:44px;padding:0 18px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:15px;white-space:nowrap}
+.tabs a:hover{color:var(--text)}
+.tabs a[aria-current="page"]{background:var(--surface);color:var(--accent);box-shadow:var(--shadow)}
+.tabs a:focus-visible,.inp:focus-visible,.check input:focus-visible,th button:focus-visible,td.nm a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;color:var(--muted);flex:1 1 260px}
+.check input{width:20px;height:20px;margin:0;accent-color:var(--accent)}
+.ranksum{font-size:15px;margin:0 0 4px}
+.ranknote{font-size:13px;color:var(--muted);margin:0}
+table.rank{font-size:14px;margin-top:14px}
+table.rank th{text-align:left;padding:0 8px;white-space:nowrap}
+table.rank th.num,table.rank td.num{text-align:right}
+table.rank td{text-align:left;padding:9px 8px;vertical-align:middle}
+table.rank td.rk{width:56px;color:var(--muted)}
+th button{font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;background:none;border:0;min-height:44px;padding:0;cursor:pointer}
+th button[aria-pressed="true"]{color:var(--accent)}
+td.nm a{color:var(--text);text-decoration:none}
+td.nm a:hover{color:var(--accent);text-decoration:underline}
+td.nm .dn{display:block;font-size:12px;color:var(--muted)}
+.valcell{display:flex;align-items:center;justify-content:flex-end;gap:10px}
+.track{flex:1 1 auto;max-width:180px;min-width:40px;height:8px;background:var(--tint);border-radius:4px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--s-main);border-radius:4px}
+tr.staterow td{background:var(--tint);color:var(--muted)}
+td.chg{color:var(--text)} td.flat{color:var(--muted)}
+#aka{margin-top:12px}
+.more{margin-top:14px}
+[hidden]{display:none !important}
+
 /* breakpoints last */
 @media(max-width:600px){
   main{padding-top:32px}
   h1{font-size:32px}
   .chart{flex-basis:100%}
   .plot{height:220px}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;width:100%;border-radius:24px;margin-bottom:24px}
+  .tabs a{justify-content:center;padding:0 10px;font-size:14px}
+  .track{display:none}
+  table.rank td.rk{width:44px}
 }
 </style>
 </head>
 <body>
 <main>
+  <nav class="tabs reveal" style="--i:0" aria-label="Views">
+    <a href="?v=districts" data-v="districts">Districts</a>
+    <a href="?v=schools" data-v="schools">Schools</a>
+    <a href="?v=district-rankings" data-v="district-rankings">District rankings</a>
+    <a href="?v=school-rankings" data-v="school-rankings">School rankings</a>
+  </nav>
   <header class="reveal" style="--i:0">
-    <p class="eyebrow">Tennessee school district history</p>
-    <h1>A district's public numbers, year by year</h1>
-    <p class="lede">Pick any Tennessee district to see how its enrollment, test results, attendance, ACT scores, graduation rate and growth have moved over time. Add up to three other districts to compare. Every number comes from the Tennessee Department of Education's public data downloads.</p>
+    <p class="eyebrow">Tennessee school data history</p>
+    <h1 id="h1">A district's public numbers, year by year</h1>
+    <p class="lede" id="lede"></p>
   </header>
 
-  <section class="panel controls reveal" style="--i:1" aria-label="Choose districts">
-    <div class="pickers">
-      <label class="field">
-        <span class="k">District</span>
-        <select id="district"><option value="">Choose a district</option></select>
-      </label>
-      <label class="field">
-        <span class="k">Compare with (up to 3)</span>
-        <select id="peer"><option value="">Add a district</option></select>
-      </label>
-      <button class="btn" id="copy" type="button">Copy link</button>
+  <section class="panel controls reveal" style="--i:1" id="histctl" aria-label="Choose what to show">
+    <div class="pickers" id="dpick">
+      <label class="field"><span class="k">District</span>
+        <select id="district"><option value="">Choose a district</option></select></label>
+      <label class="field"><span class="k">Compare with (up to 3)</span>
+        <select id="peer"><option value="">Add a district</option></select></label>
+      <button class="btn copy" type="button">Copy link</button>
+    </div>
+    <div class="pickers" id="spick" hidden>
+      <label class="field"><span class="k">District</span>
+        <select id="sdist"><option value="">Choose a district</option></select></label>
+      <label class="field"><span class="k">School</span>
+        <select id="school"><option value="">Choose a district first</option></select></label>
+      <label class="field"><span class="k">Compare with any school (up to 3)</span>
+        <input class="inp" id="speer" type="search" list="schoollist" placeholder="Type a school name" autocomplete="off"></label>
+      <datalist id="schoollist"></datalist>
+      <button class="btn copy" type="button">Copy link</button>
     </div>
     <ul class="legend" id="legend" aria-label="Lines on every chart"></ul>
-    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <p class="ranknote" id="aka" hidden></p>
+    <p class="status" role="status" aria-live="polite"></p>
   </section>
-
   <div class="charts" id="charts"></div>
 
-  <section class="panel about reveal" style="--i:9">
+  <section class="panel controls reveal" style="--i:1" id="rankctl" aria-label="Choose a ranking" hidden>
+    <div class="pickers">
+      <label class="field"><span class="k">Measure</span><select id="rm"></select></label>
+      <label class="field"><span class="k">Year</span><select id="ry"></select></label>
+      <label class="field" id="rdistf"><span class="k">Schools in</span><select id="rdist"><option value="">All of Tennessee</option></select></label>
+    </div>
+    <div class="pickers" style="margin-top:12px">
+      <label class="field"><span class="k">Find</span><input class="inp" id="rq" type="search" placeholder="Type a name" autocomplete="off"></label>
+      <label class="check" id="rminf"><input type="checkbox" id="rmin" checked> Leave out small schools (fewer than 30 tests, students or graduates)</label>
+      <button class="btn copy" type="button">Copy link</button>
+    </div>
+    <p class="status" role="status" aria-live="polite"></p>
+  </section>
+  <section class="panel reveal" style="--i:2" id="rankout" hidden aria-labelledby="rankh">
+    <h2 id="rankh">Ranking</h2>
+    <p class="ranksum" id="ranksum"></p>
+    <p class="ranknote" id="ranknote"></p>
+    <div class="tablewrap" id="rank"></div>
+    <button class="btn more" id="rmore" type="button" hidden>Show all</button>
+  </section>
+
+  <section class="panel about reveal" style="--i:9" id="about">
     <h2>About the data</h2>
     <p>Years are school years named by the spring they end in, so 2024-25 is the year that ended in May 2025. ACT and graduation rate are named by the graduating class.</p>
-    <p>Gaps in a line are years with no data. There was no state testing in spring 2020, so proficiency and growth skip that year. A small district can also be missing a year when the state hides a figure to protect student privacy.</p>
-    <p>The Tennessee line comes from the state's own file where one exists. For chronic absenteeism and ACT it is computed from the district file, weighted by students, and the chart says so. Growth levels have no Tennessee line because each district is measured against its own expected growth.</p>
-    <p>Source: <a id="srclink" href="https://www.tn.gov/education/districts/federal-programs-and-oversight/data/data-downloads.html">Tennessee Department of Education, data downloads</a>. Each chart's table lists the exact file for every year. Built <span id="built"></span>. This is not an official state product.</p>
+    <p>Gaps in a line are years with no data. There was no state testing in spring 2020, so proficiency and growth skip that year. A small district or school can also be missing a year when the state hides a figure to protect student privacy.</p>
+    <p>The Tennessee line comes from the state's own file where one exists. For chronic absenteeism and ACT it is computed from the district file, weighted by students, and the chart says so. Growth levels have no Tennessee line because each district and school is measured against its own expected growth.</p>
+    <p>Schools: the state does not publish ACT by school in its public files, so the Schools tab has six measures. School proficiency combines the state's grade 3-5 and 6-8 figures, weighted by the number of tests.</p>
+    <p>Rankings use the same figures as the charts. Tied values share a rank, shown as T4. School rankings leave out schools with fewer than 30 students tested, enrolled or in the graduating class by default, because a handful of students can swing a small school's percentage. A rank is one measure in one year, not a grade for a school or district.</p>
+    <p>Source: <a href="https://www.tn.gov/education/districts/federal-programs-and-oversight/data/data-downloads.html">Tennessee Department of Education, data downloads</a>. Each chart's table lists the exact file for every year. Built <span id="built"></span>. This is not an official state product.</p>
   </section>
 </main>
 <div class="tip" id="tip" role="tooltip" hidden></div>

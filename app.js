@@ -1,25 +1,36 @@
 /* Tennessee District History. Plain JS, no dependencies.
-   Data: data/meta.json, data/state.json, data/d/<id>.json (built by build/build_data.py). */
+   Tabs: Districts, Schools (year-by-year charts), District rankings, School rankings.
+   Data (built by build/build_data.py and build/build_schools.py):
+     data/meta.json, data/state.json, data/d/<id>.json            districts
+     data/schools.json, data/s/<district>-<school>.json            schools
+     data/rank/districts.json, data/rank/schools-<metric>.json     rankings */
 (function () {
   "use strict";
-  var MAX_PEERS = 3;
+  var MAX_PEERS = 3, MIN_N = 30;
   var PEER_VARS = ["--s-p1", "--s-p2", "--s-p3"];
   var NS = "http://www.w3.org/2000/svg";
+  var VIEWS = ["districts", "schools", "district-rankings", "school-rankings"];
+  var MIN_KEYS = { ela_3_8: 1, math_3_8: 1, chronic_absent: 1, grad_rate: 1 };
+  var HEAD = {
+    "districts": ["A district's public numbers, year by year", "Pick any Tennessee district to see how its enrollment, test results, attendance, ACT scores, graduation rate and growth have moved over time. Add up to three other districts to compare. Every number comes from the Tennessee Department of Education's public data downloads."],
+    "schools": ["A school's public numbers, year by year", "Pick any Tennessee school to see how its enrollment, test results, attendance, graduation rate and growth have moved over time. Add up to three schools from anywhere in the state to compare. Every number comes from the Tennessee Department of Education's public data downloads."],
+    "district-rankings": ["Where every district stands", "Rank every Tennessee district on one measure in one year. Pick a district's name to see its history."],
+    "school-rankings": ["Where every school stands", "Rank Tennessee schools on one measure in one year, across the state or within one district. Pick a school's name to see its history."]
+  };
   var css = getComputedStyle(document.documentElement);
   function cssv(n) { return css.getPropertyValue(n).trim(); }
-
-  var meta, stateData, cache = {};
-  var sel = { main: null, peers: [] };
   var $ = function (id) { return document.getElementById(id); };
   var tip = $("tip");
 
+  var store = { dmeta: null, smeta: null, state: null, drank: null, srank: {}, cache: {}, sindex: null };
+  var view = "districts", builtFor = null, raw = {};
+  var sel = { districts: { main: null, peers: [] }, schools: { main: null, peers: [], dist: null } };
+  var rk = { m: null, y: null, dist: null, min: true, q: "", sort: "rank", all: false };
+
   // ---------- formatting ----------
-  function yearLabel(m, y) {
-    y = +y;
-    if (m.key === "act_composite" || m.key === "grad_rate") return "Class of " + y;
-    return (y - 1) + "-" + String(y).slice(2);
-  }
   function isClass(m) { return m.key === "act_composite" || m.key === "grad_rate"; }
+  function yearLabel(m, y) { y = +y; return isClass(m) ? "Class of " + y : (y - 1) + "-" + String(y).slice(2); }
+  function schoolYear(y) { y = +y; return (y - 1) + "-" + String(y).slice(2); }
   function when(m, y) { return (isClass(m) ? "for the " : "in ") + yearLabel(m, y); }
   function since(m, y) { return "from " + (isClass(m) ? "the " : "") + yearLabel(m, y); }
   function fmt(m, v) {
@@ -29,6 +40,10 @@
     if (m.unit === "level") return "Level " + Math.round(v);
     return v.toFixed(m.decimals);
   }
+  var FLAG = { "<1%": "Under 1%", "<5%": "Under 5%", ">95%": "Over 95%", ">99%": "Over 99%", "hidden": "Hidden by the state" };
+  function flagText(t) { return FLAG[t] || "Hidden by the state"; }
+  function cellText(m, s, y) { return s.data[y] == null && s.flags && s.flags[y] ? flagText(s.flags[y]) : fmt(m, s.data[y]); }
+  function boundKey(t) { var v = parseFloat(t.slice(1)); return t.charAt(0) === "<" ? v - 0.01 : v + 0.01; }
   function tickFmt(m, v) {
     if (m.unit === "pct") return v + "%";
     if (m.unit === "count") return v >= 10000 ? Math.round(v / 1000) + "K" : v.toLocaleString("en-US");
@@ -42,86 +57,191 @@
     return e;
   }
   function getJSON(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); }); }
-  function district(id) {
-    if (cache[id]) return Promise.resolve(cache[id]);
-    return getJSON("data/d/" + id + ".json").then(function (d) { cache[id] = d; return d; });
-  }
-  function info(id) { return meta.districts.find(function (d) { return d.id === +id; }); }
-
-  // ---------- URL state ----------
-  function readURL() {
-    var q = new URLSearchParams(location.search);
-    var d = q.get("d");
-    sel.main = d && info(d) ? +d : null;
-    sel.peers = (q.get("p") || "").split(",").filter(function (x) { return x && info(x) && +x !== sel.main; }).map(Number).slice(0, MAX_PEERS);
-  }
-  function writeURL() {
-    var q = new URLSearchParams();
-    if (sel.main) q.set("d", sel.main);
-    if (sel.peers.length) q.set("p", sel.peers.join(","));
-    var s = q.toString();
-    history.replaceState(null, "", location.pathname + (s ? "?" + s : ""));
-  }
-
-  // ---------- controls ----------
-  function isAgency(d) { return d.id >= 960; }
-  function fillSelect(s, exclude) {
-    var keep = s.options[0];
-    s.textContent = ""; s.appendChild(keep);
-    [["School districts", false], ["State-run schools and agencies", true]].forEach(function (g) {
-      var og = el("optgroup", { label: g[0] }, s);
-      meta.districts.filter(function (d) { return isAgency(d) === g[1] && exclude.indexOf(d.id) < 0; })
-        .forEach(function (d) { el("option", { value: d.id }, og, d.name); });
-    });
-  }
   function lineKey(color, dashed) {
     var s = el("svg:svg", { width: 24, height: 10, "aria-hidden": "true" });
     el("svg:line", { x1: 1, y1: 5, x2: 23, y2: 5, stroke: color, "stroke-width": 2, "stroke-linecap": "round", "stroke-dasharray": dashed ? "5 4" : "" }, s);
     return s;
   }
+  function status(msg) {
+    var box = view.indexOf("rankings") > 0 ? $("rankctl") : $("histctl");
+    box.querySelector(".status").textContent = msg;
+  }
+
+  // ---------- the two kinds of entity ----------
+  var DIS = {
+    noun: "district", fileLabel: "District file",
+    list: function () { return store.dmeta.districts; },
+    metrics: function () { return store.dmeta.metrics; },
+    find: function (id) { return store.dmeta.districts.find(function (d) { return d.id === +id; }); },
+    path: function (id) { return "data/d/" + id + ".json"; },
+    legend: function (e) { return e.name; },
+    link: function (e) { return "?v=districts&d=" + e.id; },
+    sel: function () { return sel.districts; }
+  };
+  var SCH = {
+    noun: "school", fileLabel: "School file",
+    list: function () { return store.smeta.schools; },
+    metrics: function () { return store.smeta.metrics; },
+    find: function (id) { return store.sindex[id]; },
+    path: function (id) { return "data/s/" + id + ".json"; },
+    legend: function (e) { return e.name + " (" + e.dn + ")"; },
+    link: function (e) { return "?v=schools&s=" + e.id; },
+    sel: function () { return sel.schools; }
+  };
+  function hmode() { return view === "schools" ? SCH : DIS; }
+  function rmode() { return view === "school-rankings" ? SCH : DIS; }
+  function entity(M, id) {
+    var k = M.noun + ":" + id;
+    if (store.cache[k]) return Promise.resolve(store.cache[k]);
+    return getJSON(M.path(id)).then(function (d) { store.cache[k] = d; return d; });
+  }
+  function ensure(what) {
+    var jobs = [];
+    if (what.dmeta && !store.dmeta) jobs.push(getJSON("data/meta.json").then(function (j) { store.dmeta = j; $("built").textContent = j.generated; }));
+    if (what.state && !store.state) jobs.push(getJSON("data/state.json").then(function (j) { store.state = j; }));
+    if (what.smeta && !store.smeta) jobs.push(getJSON("data/schools.json").then(function (j) {
+      store.smeta = j; store.sindex = {};
+      j.schools.forEach(function (s) { store.sindex[s.id] = s; });
+    }));
+    if (what.drank && !store.drank) jobs.push(getJSON("data/rank/districts.json").then(function (j) { store.drank = j; }));
+    if (what.srank && !store.srank[what.srank]) jobs.push(getJSON("data/rank/schools-" + what.srank + ".json").then(function (j) { store.srank[what.srank] = j; }));
+    return Promise.all(jobs);
+  }
+
+  // ---------- URL state ----------
+  function readURL() {
+    var q = new URLSearchParams(location.search);
+    view = VIEWS.indexOf(q.get("v")) >= 0 ? q.get("v") : "districts";
+    raw = { d: q.get("d"), p: q.get("p"), s: q.get("s"), sp: q.get("sp"), m: q.get("m"), y: q.get("y"), dist: q.get("dist"), all: q.get("all") };
+  }
+  function applyRaw() {
+    // resolve URL values once the lists they refer to are loaded
+    if (view === "districts" && raw.d !== undefined) {
+      var S = sel.districts, d = raw.d && DIS.find(raw.d) ? +raw.d : null;
+      S.main = d;
+      S.peers = (raw.p || "").split(",").filter(function (x) { return x && DIS.find(x) && +x !== d; }).map(Number).slice(0, MAX_PEERS);
+    }
+    if (view === "schools" && raw.s !== undefined) {
+      var T = sel.schools, s = raw.s && SCH.find(raw.s) ? raw.s : null;
+      T.main = s; T.dist = s ? SCH.find(s).d : T.dist;
+      T.peers = (raw.sp || "").split(",").filter(function (x) { return x && SCH.find(x) && x !== s; }).slice(0, MAX_PEERS);
+    }
+    if (view.indexOf("rankings") > 0) {
+      if (raw.m) rk.m = raw.m;
+      if (raw.y) rk.y = raw.y;
+      if (view === "school-rankings") { rk.dist = raw.dist ? +raw.dist : null; rk.min = raw.all !== "1"; }
+    }
+    raw = {};
+  }
+  function writeURL() {
+    var q = new URLSearchParams();
+    if (view !== "districts") q.set("v", view);
+    if (view === "districts") { var S = sel.districts; if (S.main) q.set("d", S.main); if (S.peers.length) q.set("p", S.peers.join(",")); }
+    if (view === "schools") { var T = sel.schools; if (T.main) q.set("s", T.main); if (T.peers.length) q.set("sp", T.peers.join(",")); }
+    if (view.indexOf("rankings") > 0) {
+      if (rk.m) q.set("m", rk.m); if (rk.y) q.set("y", rk.y);
+      if (view === "school-rankings") { if (rk.dist) q.set("dist", rk.dist); if (!rk.min) q.set("all", "1"); }
+    }
+    var s = q.toString();
+    history.replaceState(null, "", location.pathname + (s ? "?" + s : ""));
+  }
+  function go(href) {
+    history.pushState(null, "", href);
+    readURL(); render(); window.scrollTo(0, 0);
+  }
+
+  // ---------- history view: controls ----------
+  function isAgency(id) { return +id >= 960; }
+  function groupedDistricts(s, items, exclude) {
+    // items: [{id, name}] ; keeps the first (placeholder) option
+    var keep = s.options[0]; s.textContent = ""; s.appendChild(keep);
+    [["School districts", false], ["State-run schools and agencies", true]].forEach(function (g) {
+      var og = el("optgroup", { label: g[0] }, s);
+      items.filter(function (d) { return isAgency(d.id) === g[1] && exclude.indexOf(d.id) < 0; })
+        .forEach(function (d) { el("option", { value: d.id }, og, d.name); });
+    });
+  }
+  var sdistItems = null;
+  function schoolDistricts() {
+    if (sdistItems) return sdistItems;
+    var seen = {};
+    store.smeta.schools.forEach(function (s) { if (!seen[s.d]) seen[s.d] = { id: s.d, name: s.dn }; });
+    sdistItems = Object.keys(seen).map(function (k) { return seen[k]; }).sort(function (a, b) { return a.name.localeCompare(b.name); });
+    return sdistItems;
+  }
+  var dlist = null;   // datalist label -> school id
+  function fillDatalist() {
+    if (dlist) return;
+    dlist = {};
+    var box = $("schoollist"), count = {};
+    store.smeta.schools.forEach(function (s) { var k = s.name + ", " + s.dn; count[k] = (count[k] || 0) + 1; });
+    store.smeta.schools.forEach(function (s) {
+      var k = s.name + ", " + s.dn; if (count[k] > 1) k += " (" + s.id + ")";
+      dlist[k] = s.id; el("option", { value: k }, box);
+    });
+  }
+  function closedNote(s) { return s.last <= 2024 ? " (data through " + schoolYear(s.last) + ")" : ""; }
   function renderControls() {
-    fillSelect($("district"), []);
-    $("district").value = sel.main || "";
-    fillSelect($("peer"), [sel.main].concat(sel.peers));
-    $("peer").value = "";
-    $("peer").disabled = !sel.main || sel.peers.length >= MAX_PEERS;
-    $("peer").options[0].textContent = !sel.main ? "Choose a district first" : sel.peers.length >= MAX_PEERS ? "Three is the limit" : "Add a district";
+    var M = hmode(), S = M.sel();
+    $("dpick").hidden = M !== DIS; $("spick").hidden = M !== SCH;
+    if (M === DIS) {
+      groupedDistricts($("district"), store.dmeta.districts, []);
+      $("district").value = S.main || "";
+      groupedDistricts($("peer"), store.dmeta.districts, [S.main].concat(S.peers));
+      $("peer").value = "";
+      $("peer").disabled = !S.main || S.peers.length >= MAX_PEERS;
+      $("peer").options[0].textContent = !S.main ? "Choose a district first" : S.peers.length >= MAX_PEERS ? "Three is the limit" : "Add a district";
+    } else {
+      groupedDistricts($("sdist"), schoolDistricts(), []);
+      $("sdist").value = S.dist || "";
+      var sc = $("school"), keep = sc.options[0]; sc.textContent = ""; sc.appendChild(keep);
+      keep.textContent = S.dist ? "Choose a school" : "Choose a district first";
+      sc.disabled = !S.dist;
+      if (S.dist) store.smeta.schools.filter(function (s) { return s.d === S.dist; })
+        .sort(function (a, b) { return a.name.localeCompare(b.name); })
+        .forEach(function (s) { el("option", { value: s.id }, sc, s.name + closedNote(s)); });
+      sc.value = S.main || "";
+      fillDatalist();
+      var full = S.peers.length >= MAX_PEERS;
+      $("speer").disabled = !S.main || full;
+      $("speer").placeholder = !S.main ? "Choose a school first" : full ? "Three is the limit" : "Type a school name";
+    }
+    var aka = $("aka"), main = S.main && store.cache[M.noun + ":" + S.main];
+    aka.hidden = true;
+    if (M === SCH && main && main.aka && main.aka.length) {
+      aka.textContent = "Other names TDOE has used for this school number: " + main.aka.map(function (a) {
+        return a.name + " (" + (a.first === a.last ? schoolYear(a.first) : schoolYear(a.first) + " to " + schoolYear(a.last)) + ")";
+      }).join("; ") + ". The charts follow the school number across those years.";
+      aka.hidden = false;
+    }
     var lg = $("legend"); lg.textContent = "";
     series().forEach(function (s) {
       var li = el("li", { class: "chip" + (s.kind === "peer" ? "" : " fixed") }, lg);
       li.appendChild(lineKey(s.color, s.kind === "state"));
-      el("span", null, li, s.name);
+      el("span", null, li, s.legend);
       if (s.kind === "peer") {
-        var b = el("button", { type: "button", "aria-label": "Remove " + s.name }, li, "\u00d7");
+        var b = el("button", { type: "button", "aria-label": "Remove " + s.legend }, li, "\u00d7");
         b.addEventListener("click", function () { removePeer(s.id); });
       }
     });
   }
-  function status(msg) { $("status").textContent = msg; }
-
   function series() {
-    var out = [];
-    if (sel.main) out.push({ id: sel.main, name: info(sel.main).name, color: cssv("--s-main"), kind: "main" });
-    sel.peers.forEach(function (p, i) { out.push({ id: p, name: info(p).name, color: cssv(PEER_VARS[i]), kind: "peer" }); });
-    out.push({ id: "TN", name: "Tennessee", color: cssv("--s-state"), kind: "state" });
+    var M = hmode(), S = M.sel(), out = [];
+    if (S.main) { var e = M.find(S.main); out.push({ id: S.main, name: e.name, legend: M.legend(e), color: cssv("--s-main"), kind: "main" }); }
+    S.peers.forEach(function (p, i) { var e = M.find(p); out.push({ id: p, name: e.name, legend: M.legend(e), color: cssv(PEER_VARS[i]), kind: "peer" }); });
+    out.push({ id: "TN", name: "Tennessee", legend: "Tennessee", color: cssv("--s-state"), kind: "state" });
     return out;
   }
   function removePeer(id) {
-    // colors follow the entity: rebuild in the same order, survivors keep their slot order
-    sel.peers = sel.peers.filter(function (p) { return p !== id; });
-    update(); status("Removed " + info(id).name + ".");
+    var M = hmode(), S = M.sel(), e = M.find(id);
+    S.peers = S.peers.filter(function (p) { return p !== id; });   // colors follow the entity's slot order
+    updateHistory(); status("Removed " + M.legend(e) + ".");
   }
 
-  // ---------- charts ----------
-  function niceTicks(lo, hi, n) {
-    var span = hi - lo || Math.abs(hi) || 1, step = Math.pow(10, Math.floor(Math.log10(span / n))), err = span / n / step;
-    step *= err >= 7.5 ? 10 : err >= 3.5 ? 5 : err >= 1.5 ? 2 : 1;
-    var a = Math.floor(lo / step) * step, b = Math.ceil(hi / step) * step, t = [];
-    for (var v = a; v <= b + step / 2; v += step) t.push(+v.toFixed(6));
-    return t;
-  }
+  // ---------- history view: charts ----------
   function takeaway(m, s, stateS) {
-    if (!s) return stateS ? "Choose a district to see its line. The dashed line is Tennessee." : "Choose a district to see its line.";
+    var noun = hmode().noun;
+    if (!s) return stateS ? "Choose a " + noun + " to see its line. The dashed line is Tennessee." : "Choose a " + noun + " to see its line.";
     var ys = Object.keys(s.data).map(Number).sort();
     if (!ys.length) return s.name + " has no published figure for this measure.";
     var base = 0;
@@ -142,10 +262,9 @@
     if (stateS && stateS.data[last] != null && m.key !== "enrollment") t += " Tennessee: " + fmt(m, stateS.data[last]) + ".";
     return t;
   }
-
-  function buildPanels() {
+  function buildPanels(metrics) {
     var wrap = $("charts"); wrap.textContent = "";
-    meta.metrics.forEach(function (m, i) {
+    metrics.forEach(function (m, i) {
       var p = el("section", { class: "panel chart reveal", style: "--i:" + (i + 2), "data-key": m.key, "aria-labelledby": "h-" + m.key }, wrap);
       el("h2", { id: "h-" + m.key }, p, m.label);
       el("p", { class: "sub" }, p, m.about);
@@ -166,15 +285,24 @@
       m._el = { panel: p, svg: svg, take: p.querySelector(".take"), table: tw };
     });
   }
-
   function seriesData(m, list) {
+    var M = hmode();
     return list.map(function (s) {
-      var src = s.kind === "state" ? stateData : cache[s.id];
+      var src = s.kind === "state" ? store.state : store.cache[M.noun + ":" + s.id];
       var d = (src && src.series[m.key]) || {};
-      return Object.assign({}, s, { data: d });
+      var f = (src && src.flags && src.flags[m.key]) || {};
+      return Object.assign({}, s, { data: d, flags: f });
     }).filter(function (s) { return !(s.kind === "state" && (m.key === "tvaas" || m.key === "enrollment")); });
   }
 
+  // ---------- history view: chart drawing ----------
+  function niceTicks(lo, hi, n) {
+    var span = hi - lo || Math.abs(hi) || 1, step = Math.pow(10, Math.floor(Math.log10(span / n))), err = span / n / step;
+    step *= err >= 7.5 ? 10 : err >= 3.5 ? 5 : err >= 1.5 ? 2 : 1;
+    var a = Math.floor(lo / step) * step, b = Math.ceil(hi / step) * step, t = [];
+    for (var v = a; v <= b + step / 2; v += step) t.push(+v.toFixed(6));
+    return t;
+  }
   function drawChart(m, list) {
     var svg = m._el.svg, W = svg.clientWidth || 440, H = svg.clientHeight || 240;
     svg.textContent = ""; svg.setAttribute("viewBox", "0 0 " + W + " " + H);
@@ -272,10 +400,10 @@
       list.forEach(function (s) {
         var r = el("div", { class: "row" }, tip);
         r.appendChild(lineKey(s.color, s.kind === "state"));
-        el("span", { class: "v" }, r, fmt(m, s.data[yr]));
+        el("span", { class: "v" }, r, cellText(m, s, yr));
         el("span", { class: "n" }, r, s.name);
       });
-      var f = m.sources[yr]; if (f) el("div", { class: "yr", style: "margin:6px 0 0" }, tip, "District file: " + f);
+      var f = m.sources[yr]; if (f) el("div", { class: "yr", style: "margin:6px 0 0" }, tip, hmode().fileLabel + ": " + f);
       tip.hidden = false;
       var bx = svg.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
       var px = cx != null ? cx : bx.left + X(yr) * bx.width / W, py = cy != null ? cy : bx.top + T;
@@ -301,28 +429,29 @@
     return main;
   }
 
+
   function drawTable(m, list) {
     var tw = m._el.table; tw.textContent = "";
     var t = el("table", null, tw), hr = el("tr", null, el("thead", null, t));
     el("th", { scope: "col" }, hr, "Year");
     list.forEach(function (s) { el("th", { scope: "col" }, hr, s.name); });
-    el("th", { scope: "col" }, hr, "District source file");
+    el("th", { scope: "col" }, hr, hmode().fileLabel.replace("file", "source file"));
     var tb = el("tbody", null, t);
     Object.keys(m.sources).sort().reverse().forEach(function (y) {
       var tr = el("tr", null, tb);
       el("td", null, tr, yearLabel(m, y));
       list.forEach(function (s) {
-        var cell = fmt(m, s.data[y]);
-        if (s.kind === "state" && stateData.sources[m.key] && String(stateData.sources[m.key][y] || "").indexOf("computed") === 0) cell += " (computed)";
+        var cell = cellText(m, s, y);
+        if (s.kind === "state" && store.state.sources[m.key] && String(store.state.sources[m.key][y] || "").indexOf("computed") === 0) cell += " (computed)";
         el("td", null, tr, cell);
       });
       el("td", null, tr, m.sources[y]);
     });
   }
-
   function drawAll() {
+    if (view !== "districts" && view !== "schools") return;
     var list0 = series();
-    meta.metrics.forEach(function (m) {
+    hmode().metrics().forEach(function (m) {
       var list = seriesData(m, list0);
       var main = list.find(function (s) { return s.kind === "main"; });
       var st = list.find(function (s) { return s.kind === "state"; });
@@ -331,36 +460,217 @@
       drawTable(m, list);
     });
   }
-
-  function update() {
+  function updateHistory() {
     writeURL(); renderControls();
-    var ids = [sel.main].concat(sel.peers).filter(Boolean);
+    var M = hmode(), S = M.sel();
+    var ids = [S.main].concat(S.peers).filter(Boolean);
     document.body.style.cursor = "progress";
-    return Promise.all(ids.map(district)).then(function () { drawAll(); document.body.style.cursor = ""; })
+    return Promise.all(ids.map(function (id) { return entity(M, id); })).then(function () { renderControls(); drawAll(); document.body.style.cursor = ""; })
       .catch(function (e) { status("Could not load data: " + e.message); document.body.style.cursor = ""; });
+  }
+  function showHistory() {
+    var need = { dmeta: true, state: true, smeta: view === "schools" };
+    return ensure(need).then(function () {
+      applyRaw();
+      if (builtFor !== view) { buildPanels(hmode().metrics()); builtFor = view; }
+      return updateHistory();
+    });
+  }
+
+  // ---------- rankings ----------
+  function rankMetric() {
+    var ms = rmode().metrics();
+    var m = ms.find(function (x) { return x.key === rk.m; }) || ms.find(function (x) { return x.key === "ela_3_8"; });
+    rk.m = m.key; return m;
+  }
+  function rankData(m) { return view === "school-rankings" ? store.srank[m.key] : store.drank[m.key]; }
+  function showRank() {
+    return ensure({ dmeta: true, state: true, drank: view === "district-rankings", smeta: view === "school-rankings" }).then(function () {
+      applyRaw();
+      var m = rankMetric();
+      return ensure({ srank: view === "school-rankings" ? m.key : null });
+    }).then(renderRank).catch(function (e) { status("Could not load data: " + e.message); });
+  }
+  function rankYears(m) { return Object.keys(rankData(m) || {}).sort(); }
+  function signed(m, d) {
+    if (d == null) return "n/a";
+    var s = d > 0 ? "+" : d < 0 ? "-" : "";
+    var a = Math.abs(d);
+    if (m.unit === "count") return s + Math.round(a).toLocaleString("en-US");
+    if (m.unit === "level") return s + Math.round(a);
+    return s + a.toFixed(m.decimals);
+  }
+  function renderRank() {
+    var M = rmode(), school = M === SCH, m = rankMetric();
+    // controls
+    var rm = $("rm"); rm.textContent = "";
+    M.metrics().forEach(function (x) { el("option", { value: x.key }, rm, x.label); });
+    rm.value = m.key;
+    var years = rankYears(m);
+    if (years.indexOf(rk.y) < 0) rk.y = years[years.length - 1];
+    var ry = $("ry"); ry.textContent = "";
+    years.slice().reverse().forEach(function (y) { el("option", { value: y }, ry, yearLabel(m, y)); });
+    ry.value = rk.y;
+    $("rdistf").hidden = !school; $("rminf").hidden = !(school && MIN_KEYS[m.key]);
+    if (school) {
+      groupedDistricts($("rdist"), schoolDistricts(), []);
+      $("rdist").options[0].textContent = "All of Tennessee";
+      $("rdist").value = rk.dist || "";
+      $("rmin").checked = rk.min;
+    }
+    $("rq").value = rk.q;
+    writeURL();
+
+    // rows
+    var data = rankData(m), y = rk.y, rows = (data[y] || []).map(function (r) {
+      var f = r[3] || null, bounded = f && f !== "hidden" && FLAG[f];
+      return { id: r[0], v: r[1] != null ? r[1] : bounded ? boundKey(f) : null, n: r[2], f: f, e: M.find(r[0]) };
+    }).filter(function (r) { return r.e; });
+    if (school && rk.dist) rows = rows.filter(function (r) { return r.e.d === rk.dist; });
+    var dropped = 0;
+    if (school && rk.min && MIN_KEYS[m.key]) rows = rows.filter(function (r) { var ok = r.n == null || r.n >= MIN_N; if (!ok) dropped++; return ok; });
+    var hiddenN = rows.filter(function (r) { return r.v == null; }).length;
+    rows = rows.filter(function (r) { return r.v != null; });
+    var nBound = rows.filter(function (r) { return r.f; }).length;
+    var low = m.better === "down";
+    rows.sort(function (a, b) { return (low ? a.v - b.v : b.v - a.v) || a.e.name.localeCompare(b.e.name); });
+    rows.forEach(function (r, i) {
+      r.rank = i && rows[i - 1].v === r.v ? rows[i - 1].rank : i + 1;
+      r.tie = (i && rows[i - 1].v === r.v) || (i < rows.length - 1 && rows[i + 1].v === r.v);
+    });
+    // change from the previous reported year, unless the measure changed in between
+    var yi = years.indexOf(y), py = yi > 0 ? years[yi - 1] : null, blocked = false;
+    if (py) (m.breaks || []).forEach(function (b) { if (b.rebase && +py < b.year && b.year <= +y) blocked = true; });
+    var prev = {};
+    if (py && !blocked) (data[py] || []).forEach(function (r) { if (r[1] != null) prev[r[0]] = r[1]; });
+    rows.forEach(function (r) { r.d = py && !blocked && !r.f && prev[r.id] != null ? r.v - prev[r.id] : null; });
+    var max = m.unit === "level" ? 5 : Math.max.apply(null, rows.map(function (r) { return r.v; }).concat([1]));
+
+    // summary
+    var noun = school ? "schools" : "districts";
+    var st = store.state.series[m.key] && m.key !== "enrollment" && m.key !== "tvaas" ? store.state.series[m.key][y] : null;
+    var where = school && rk.dist ? " in " + (schoolDistricts().find(function (d) { return d.id === rk.dist; }) || {}).name : "";
+    $("rankh").textContent = m.label + ", " + yearLabel(m, y);
+    var dir = m.key === "enrollment" ? "Ranked by size, largest first." : low ? "Lower is better, so rank 1 has the lowest figure." : "Higher is better, so rank 1 has the highest figure.";
+    if (m.unit === "level") dir += " Many share each level, so ties are common.";
+    $("ranksum").textContent = rows.length.toLocaleString("en-US") + " " + noun + where + " ranked. " + dir + (st != null ? " Tennessee: " + fmt(m, st) + "." : "");
+    var note = m.about;
+    var unit = { ela_3_8: "tests", math_3_8: "tests", chronic_absent: "students", grad_rate: "students in the graduating class" }[m.key];
+    if (nBound) note += " The state publishes some results only as a range, such as under 5% or over 99%. Those " + noun + " share a rank.";
+    if (hiddenN) note += " Not ranked: " + hiddenN + " " + (hiddenN === 1 ? noun.slice(0, -1) : noun) + " whose figure the state hid.";
+    if (dropped) note += " Left out: " + dropped + " " + (dropped === 1 ? noun.slice(0, -1) : noun) + " with fewer than " + MIN_N + " " + unit + ".";
+    note += py ? (blocked ? " No change column this year: the level labels changed." : " Change is from " + yearLabel(m, py) + ".") : "";
+    $("ranknote").textContent = note;
+
+    // table
+    var q = rk.q.trim().toLowerCase();
+    var shown = rows.filter(function (r) { return !q || r.e.name.toLowerCase().indexOf(q) >= 0 || (school && r.e.dn.toLowerCase().indexOf(q) >= 0); });
+    if (rk.sort === "name") shown.sort(function (a, b) { return a.e.name.localeCompare(b.e.name); });
+    if (rk.sort === "change") shown.sort(function (a, b) { return (a.d == null) - (b.d == null) || (low ? a.d - b.d : b.d - a.d); });
+    var limit = rk.all || q ? shown.length : 100;
+    var box = $("rank"); box.textContent = "";
+    var t = el("table", { class: "rank" }, box), hr = el("tr", null, el("thead", null, t));
+    [["rank", "Rank", ""], ["name", school ? "School" : "District", ""], ["rank", yearLabel(m, y), "num"], ["change", "Change", "num"]].forEach(function (h, i) {
+      var th = el("th", { scope: "col", class: h[2] }, hr);
+      if (i === 3 && (!py || blocked)) { th.textContent = h[1]; return; }
+      var b = el("button", { type: "button", "aria-pressed": String(i !== 2 && rk.sort === h[0]) }, th, h[1]);
+      b.addEventListener("click", function () { rk.sort = h[0]; renderRank(); });
+    });
+    var tb = el("tbody", null, t), stateDone = st == null || rk.sort !== "rank" || q;
+    function stateRow() {
+      var tr = el("tr", { class: "staterow" }, tb);
+      el("td", { class: "rk" }, tr, "");
+      el("td", { class: "nm" }, tr, "Tennessee (state figure)");
+      var vc = el("div", { class: "valcell" }, el("td", { class: "num" }, tr));
+      el("span", null, vc, fmt(m, st));
+      el("i", { style: "width:" + (st / max * 100).toFixed(1) + "%" }, el("span", { class: "track", "aria-hidden": "true" }, vc));
+      el("td", { class: "num" }, tr, "");
+      stateDone = true;
+    }
+    shown.slice(0, limit).forEach(function (r) {
+      if (!stateDone && (low ? st < r.v : st > r.v)) stateRow();
+      var tr = el("tr", null, tb);
+      el("td", { class: "rk" }, tr, (r.tie ? "T" : "") + r.rank);
+      var nm = el("td", { class: "nm" }, tr);
+      el("a", { href: M.link(r.e), "data-nav": "" }, nm, r.e.name);
+      if (school && !rk.dist) el("span", { class: "dn" }, nm, r.e.dn);
+      var vc = el("div", { class: "valcell" }, el("td", { class: "num" }, tr));
+      el("span", null, vc, r.f ? flagText(r.f) : m.unit === "level" ? "Level " + r.v : fmt(m, r.v));
+      el("i", { style: "width:" + Math.max(0, r.v / max * 100).toFixed(1) + "%" }, el("span", { class: "track", "aria-hidden": "true" }, vc));
+      el("td", { class: "num " + (r.d ? "chg" : "flat") }, tr, py && !blocked ? signed(m, r.d) : "");
+    });
+    if (!stateDone && shown.length <= limit) stateRow();
+    if (!shown.length) el("p", { class: "empty" }, box, q ? "No " + noun + " match \u201c" + rk.q + "\u201d." : "No published figures for this year.");
+    $("rmore").hidden = shown.length <= limit;
+    $("rmore").textContent = "Show all " + shown.length.toLocaleString("en-US");
+  }
+
+  // ---------- routing ----------
+  function render() {
+    document.querySelectorAll(".tabs a").forEach(function (a) {
+      if (a.dataset.v === view) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    $("h1").textContent = HEAD[view][0]; $("lede").textContent = HEAD[view][1];
+    var hist = view === "districts" || view === "schools";
+    $("histctl").hidden = !hist; $("charts").hidden = !hist;
+    $("rankctl").hidden = hist; $("rankout").hidden = hist;
+    tip.hidden = true;
+    return hist ? showHistory() : showRank();
   }
 
   // ---------- wiring ----------
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("a[data-v], a[data-nav]") : null;
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    if (a.dataset.v) { view = a.dataset.v; raw = {}; history.pushState(null, "", "?v=" + view); render(); }   // keep each tab's selection in memory
+    else go(a.getAttribute("href"));
+  });
+  window.addEventListener("popstate", function () { readURL(); render(); });
   $("district").addEventListener("change", function () {
-    var v = +this.value || null;
-    sel.main = v; sel.peers = sel.peers.filter(function (p) { return p !== v; });
-    update(); status(v ? "Showing " + info(v).name + "." : "Showing Tennessee only.");
+    var S = sel.districts, v = +this.value || null;
+    S.main = v; S.peers = S.peers.filter(function (p) { return p !== v; });
+    updateHistory(); status(v ? "Showing " + DIS.find(v).name + "." : "Showing Tennessee only.");
   });
   $("peer").addEventListener("change", function () {
-    var v = +this.value; if (!v || sel.peers.length >= MAX_PEERS) return;
-    sel.peers.push(v); update(); status("Added " + info(v).name + ".");
+    var S = sel.districts, v = +this.value; if (!v || S.peers.length >= MAX_PEERS) return;
+    S.peers.push(v); updateHistory(); status("Added " + DIS.find(v).name + ".");
   });
-  $("copy").addEventListener("click", function () {
-    var done = function () { status("Link copied. It opens this same view."); };
-    if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(done, function () { status("Copy this link from the address bar: " + location.href); });
-    else status("Copy this link from the address bar: " + location.href);
+  $("sdist").addEventListener("change", function () {
+    var S = sel.schools; S.dist = +this.value || null;
+    if (S.main && SCH.find(S.main).d !== S.dist) S.main = null;
+    updateHistory(); status(S.dist ? "Now choose a school." : "");
+  });
+  $("school").addEventListener("change", function () {
+    var S = sel.schools, v = this.value || null;
+    S.main = v; S.peers = S.peers.filter(function (p) { return p !== v; });
+    updateHistory(); status(v ? "Showing " + SCH.legend(SCH.find(v)) + "." : "Showing Tennessee only.");
+  });
+  function addSchoolPeer() {
+    var S = sel.schools, id = dlist && dlist[$("speer").value];
+    if (!id) return;
+    $("speer").value = "";
+    if (id === S.main || S.peers.indexOf(id) >= 0 || S.peers.length >= MAX_PEERS) { status("That school is already on the charts."); return; }
+    S.peers.push(id); updateHistory(); status("Added " + SCH.legend(SCH.find(id)) + ".");
+  }
+  $("speer").addEventListener("change", addSchoolPeer);
+  $("speer").addEventListener("input", addSchoolPeer);
+  $("rm").addEventListener("change", function () { rk.m = this.value; rk.all = false; showRank(); });
+  $("ry").addEventListener("change", function () { rk.y = this.value; renderRank(); });
+  $("rdist").addEventListener("change", function () { rk.dist = +this.value || null; renderRank(); });
+  $("rmin").addEventListener("change", function () { rk.min = this.checked; renderRank(); });
+  var qt; $("rq").addEventListener("input", function () { var v = this.value; clearTimeout(qt); qt = setTimeout(function () { rk.q = v; renderRank(); }, 120); });
+  $("rmore").addEventListener("click", function () { rk.all = true; renderRank(); });
+  document.querySelectorAll(".copy").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var done = function () { status("Link copied. It opens this same view."); };
+      if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(done, function () { status("Copy this link from the address bar: " + location.href); });
+      else status("Copy this link from the address bar: " + location.href);
+    });
   });
   var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(drawAll, 120); });
 
-  Promise.all([getJSON("data/meta.json"), getJSON("data/state.json")]).then(function (r) {
-    meta = r[0]; stateData = r[1];
-    $("built").textContent = meta.generated;
-    readURL(); buildPanels();
-    update().then(function () { if (document.fonts) document.fonts.ready.then(drawAll); });
-  }).catch(function (e) { status("Could not load data: " + e.message); });
+  readURL();
+  render().then(function () { if (document.fonts) document.fonts.ready.then(drawAll); })
+    .catch(function (e) { status("Could not load data: " + e.message); });
 })();
