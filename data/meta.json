@@ -1,0 +1,2369 @@
+{
+ "generated": "2026-12-19",
+ "source": "Tennessee Department of Education, public data downloads",
+ "source_url": "https://www.tn.gov/education/districts/federal-programs-and-oversight/data/data-downloads.html",
+ "metrics": [
+  {
+   "key": "enrollment",
+   "label": "Enrollment",
+   "unit": "count",
+   "decimals": 0,
+   "better": "none",
+   "about": "Students enrolled in kindergarten through grade 12, summed across the district's schools. Pre-K is not included.",
+   "note": "2018-19 and 2019-20 are summed from TDOE membership files. Later years use each school's total from the TDOE school profile file, which matches the grade counts wherever none are hidden. A few very small schools publish no total.",
+   "sources": {
+    "2019": "201819_membership.xlsx",
+    "2020": "membership201920.xlsx",
+    "2021": "school-profile-file-2020-21_upd120821.xlsx",
+    "2022": "school-profile-2021-2022-updated-2022-12-06.xlsx",
+    "2023": "school-profile-2022-2023.xlsx",
+    "2024": "school-profile-2023-2024.xlsx",
+    "2025": "school-profile-2024-2025.xlsx"
+   }
+  },
+  {
+   "key": "ela_3_8",
+   "label": "ELA proficiency, grades 3-8",
+   "unit": "pct",
+   "decimals": 1,
+   "better": "up",
+   "about": "Percent of tests in grades 3-8 English language arts scoring at the top two levels.",
+   "note": "Through 2021 the top two levels were 'On Track' and 'Mastered'. From 2022 they are 'Met' and 'Exceeded Expectations'. There was no state testing in spring 2020.",
+   "breaks": [
+    {
+     "year": 2020,
+     "label": "No testing (COVID)"
+    },
+    {
+     "year": 2022,
+     "label": "Level labels change",
+     "rebase": true
+    }
+   ],
+   "sources": {
+    "2018": "district_release_file_suppressed_2018.xlsx",
+    "2019": "district_release_file_suppressed_2019.xlsx",
+    "2021": "district_release_file_suppressed_2021.xlsx",
+    "2022": "district_release_file_suppressed_2022.xlsx",
+    "2023": "district_release_file_suppressed_2023.xlsx",
+    "2024": "district_release_file_suppressed_2024.xlsx",
+    "2025": "district_release_file_suppressed_2025.xlsx"
+   }
+  },
+  {
+   "key": "math_3_8",
+   "label": "Math proficiency, grades 3-8",
+   "unit": "pct",
+   "decimals": 1,
+   "better": "up",
+   "about": "Percent of tests in grades 3-8 math scoring at the top two levels.",
+   "note": "Through 2021 the top two levels were 'On Track' and 'Mastered'. From 2022 they are 'Met' and 'Exceeded Expectations'. There was no state testing in spring 2020.",
+   "breaks": [
+    {
+     "year": 2020,
+     "label": "No testing (COVID)"
+    },
+    {
+     "year": 2022,
+     "label": "Level labels change",
+     "rebase": true
+    }
+   ],
+   "sources": {
+    "2018": "district_release_file_suppressed_2018.xlsx",
+    "2019": "district_release_file_suppressed_2019.xlsx",
+    "2021": "district_release_file_suppressed_2021.xlsx",
+    "2022": "district_release_file_suppressed_2022.xlsx",
+    "2023": "district_release_file_suppressed_2023.xlsx",
+    "2024": "district_release_file_suppressed_2024.xlsx",
+    "2025": "district_release_file_suppressed_2025.xlsx"
+   }
+  },
+  {
+   "key": "chronic_absent",
+   "label": "Chronic absenteeism",
+   "unit": "pct",
+   "decimals": 1,
+   "better": "down",
+   "about": "Percent of students who missed 10% or more of the days they were enrolled.",
+   "note": "Schools closed in spring 2020, which affects the 2019-20 figure. The Tennessee line is computed from the district file. Some source file names carry a different year than the data inside; each year here was checked against enrollment counts. The Tennessee figure leaves out districts the state hid for 2017-18 (98.8% of students).",
+   "breaks": [
+    {
+     "year": 2020,
+     "label": "Spring 2020 closures"
+    }
+   ],
+   "sources": {
+    "2018": "chr_abs_District-Level_Suppression_2017-18.xlsx",
+    "2019": "district_chronic_absenteeism_suppressed_2020.csv",
+    "2020": "district_chronic_absenteeism_suppressed_2021.csv",
+    "2021": "district_chronic_absenteeism_suppressed_2022.csv",
+    "2022": "district_chronic_absenteeism_suppressed_upd8-19_2019.xlsx",
+    "2023": "district_chronic_absenteeism_suppressed_2023.xlsx",
+    "2024": "district_chronic_absenteeism_suppressed_2024.xlsx",
+    "2025": "district_chronic_absenteeism_suppressed_2025.xlsx"
+   }
+  },
+  {
+   "key": "act_composite",
+   "label": "ACT composite",
+   "unit": "score",
+   "decimals": 1,
+   "better": "up",
+   "about": "Average ACT composite score for the graduating class.",
+   "note": "Year is the graduating class. The Tennessee line is a test-weighted average computed from the district file.",
+   "sources": {
+    "2016": "data_2015-16_suppressed_district_level_act.xlsx",
+    "2017": "data_ACT-Data-by-District-2016-17.xlsx",
+    "2018": "2017-18 ACT_district_suppressed.xlsx",
+    "2019": "ACT_district_suppressed_2019.xlsx",
+    "2020": "ACT_district_suppressed_2020.csv",
+    "2021": "ACT_district_suppressed_20-21.xlsx",
+    "2022": "2021-22_ACT_district_suppressed.xlsx",
+    "2023": "2022-23_ACT_district_suppressed.xlsx",
+    "2024": "2023-24_ACT_district_suppressed.xlsx",
+    "2025": "2024-25_ACT_district_suppressed.xlsx"
+   }
+  },
+  {
+   "key": "grad_rate",
+   "label": "Graduation rate",
+   "unit": "pct",
+   "decimals": 1,
+   "better": "up",
+   "about": "Four-year cohort graduation rate, Tennessee state definition.",
+   "note": "Only two years are on hand so far. Tennessee publishes a state and a federal rate; this shows the state rate.",
+   "sources": {
+    "2025": "2024-25_district_grad_rate_suppressed.xlsx",
+    "2026": "2025-26_district_grad_rate_suppressed.xlsx"
+   }
+  },
+  {
+   "key": "tvaas",
+   "label": "TVAAS growth composite",
+   "unit": "level",
+   "decimals": 0,
+   "better": "up",
+   "about": "District-wide TVAAS growth level, 1 to 5. Level 3 means students grew about as expected.",
+   "note": "Growth levels compare a district to itself, so there is no Tennessee line. No TVAAS was reported for 2020. Years follow TDOE's file names. The 2014-15 and 2015-16 files call this the District-Wide Composite.",
+   "breaks": [
+    {
+     "year": 2020,
+     "label": "No TVAAS (COVID)"
+    }
+   ],
+   "sources": {
+    "2015": "data_district_wide_tvaas_2015.xlsx",
+    "2016": "data_district_wide_tvaas_2016.xlsx",
+    "2017": "TVAAS_District_Composites_20171_2017.xlsx",
+    "2018": "data_2018_TVAAS_District_Composite.xlsx",
+    "2019": "tvaas_district_composite_2019.csv",
+    "2021": "2020-21_tvaas_district_composite.csv",
+    "2022": "2022_tvaas_district_composite.xlsx",
+    "2023": "2023_tvaas_district_composite.xlsx",
+    "2024": "2024_tvaas_district_composite.xlsx",
+    "2025": "2025_tvaas_district_composite.xlsx"
+   }
+  }
+ ],
+ "districts": [
+  {
+   "id": 985,
+   "name": "Achievement School District",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 171,
+   "name": "Alamo",
+   "first": 2015,
+   "last": 2025,
+   "metrics": [
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 51,
+   "name": "Alcoa",
+   "first": 2015,
+   "last": 2025,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 961,
+   "name": "Alvin C. York Agricultural Institute",
+   "first": 2015,
+   "last": 2025,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "enrollment",
+    "grad_rate",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 10,
+   "name": "Anderson County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 793,
+   "name": "Arlington",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 541,
+   "name": "Athens",
+   "first": 2015,
+   "last": 2025,
+   "metrics": [
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 794,
+   "name": "Bartlett",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 20,
+   "name": "Bedford County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 172,
+   "name": "Bells",
+   "first": 2015,
+   "last": 2025,
+   "metrics": [
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 30,
+   "name": "Benton County",
+   "first": 2015,
+   "last": 2025,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 40,
+   "name": "Bledsoe County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 50,
+   "name": "Blount County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 274,
+   "name": "Bradford",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 60,
+   "name": "Bradley County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 821,
+   "name": "Bristol",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 70,
+   "name": "Campbell County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 80,
+   "name": "Cannon County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 90,
+   "name": "Carroll County",
+   "first": 2018,
+   "last": 2020,
+   "metrics": [
+    "chronic_absent",
+    "enrollment"
+   ]
+  },
+  {
+   "id": 100,
+   "name": "Carter County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 110,
+   "name": "Cheatham County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 120,
+   "name": "Chester County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 130,
+   "name": "Claiborne County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 140,
+   "name": "Clay County",
+   "first": 2015,
+   "last": 2025,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 61,
+   "name": "Cleveland",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 11,
+   "name": "Clinton",
+   "first": 2015,
+   "last": 2025,
+   "metrics": [
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 150,
+   "name": "Cocke County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 160,
+   "name": "Coffee County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 795,
+   "name": "Collierville",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 170,
+   "name": "Crockett County",
+   "first": 2015,
+   "last": 2025,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 180,
+   "name": "Cumberland County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 190,
+   "name": "Davidson County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 721,
+   "name": "Dayton",
+   "first": 2015,
+   "last": 2025,
+   "metrics": [
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 210,
+   "name": "DeKalb County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 200,
+   "name": "Decatur County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 970,
+   "name": "Department Of Children's Services Education Division",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "enrollment",
+    "grad_rate",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 220,
+   "name": "Dickson County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 230,
+   "name": "Dyer County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 231,
+   "name": "Dyersburg",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 101,
+   "name": "Elizabethton",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 542,
+   "name": "Etowah",
+   "first": 2015,
+   "last": 2025,
+   "metrics": [
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 240,
+   "name": "Fayette County Public Schools",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 521,
+   "name": "Fayetteville",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 250,
+   "name": "Fentress County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 260,
+   "name": "Franklin County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 941,
+   "name": "Franklin SSD",
+   "first": 2015,
+   "last": 2025,
+   "metrics": [
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 796,
+   "name": "Germantown",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 275,
+   "name": "Gibson Co Sp Dist",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 280,
+   "name": "Giles County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 290,
+   "name": "Grainger County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 300,
+   "name": "Greene County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 301,
+   "name": "Greeneville",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 310,
+   "name": "Grundy County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 320,
+   "name": "Hamblen County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 330,
+   "name": "Hamilton County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 340,
+   "name": "Hancock County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 350,
+   "name": "Hardeman County Schools",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 360,
+   "name": "Hardin County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 370,
+   "name": "Hawkins County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 380,
+   "name": "Haywood County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 390,
+   "name": "Henderson County",
+   "first": 2015,
+   "last": 2025,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 400,
+   "name": "Henry County",
+   "first": 2015,
+   "last": 2025,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 410,
+   "name": "Hickman County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 92,
+   "name": "Hollow Rock - Bruceton",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 420,
+   "name": "Houston County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 271,
+   "name": "Humboldt City Schools",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 430,
+   "name": "Humphreys County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 93,
+   "name": "Huntingdon Special School District",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 440,
+   "name": "Jackson County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 450,
+   "name": "Jefferson County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 901,
+   "name": "Johnson City",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 460,
+   "name": "Johnson County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 822,
+   "name": "Kingsport",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 470,
+   "name": "Knox County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 480,
+   "name": "Lake County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 797,
+   "name": "Lakeland",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 490,
+   "name": "Lauderdale County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 500,
+   "name": "Lawrence County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 951,
+   "name": "Lebanon",
+   "first": 2015,
+   "last": 2025,
+   "metrics": [
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 531,
+   "name": "Lenoir City",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 510,
+   "name": "Lewis County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 391,
+   "name": "Lexington",
+   "first": 2015,
+   "last": 2025,
+   "metrics": [
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 520,
+   "name": "Lincoln County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 530,
+   "name": "Loudon County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 560,
+   "name": "Macon County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 570,
+   "name": "Madison County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 161,
+   "name": "Manchester",
+   "first": 2015,
+   "last": 2025,
+   "metrics": [
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 580,
+   "name": "Marion County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 590,
+   "name": "Marshall County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 52,
+   "name": "Maryville",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 600,
+   "name": "Maury County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 94,
+   "name": "McKenzie",
+   "first": 2015,
+   "last": 2025,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 540,
+   "name": "McMinn County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 550,
+   "name": "McNairy County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 610,
+   "name": "Meigs County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 792,
+   "name": "Memphis-Shelby County Schools",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 272,
+   "name": "Milan",
+   "first": 2015,
+   "last": 2025,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 798,
+   "name": "Millington Municipal Schools",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 620,
+   "name": "Monroe County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 630,
+   "name": "Montgomery County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 640,
+   "name": "Moore County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 650,
+   "name": "Morgan County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 751,
+   "name": "Murfreesboro",
+   "first": 2015,
+   "last": 2025,
+   "metrics": [
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 151,
+   "name": "Newport",
+   "first": 2015,
+   "last": 2025,
+   "metrics": [
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 12,
+   "name": "Oak Ridge",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 660,
+   "name": "Obion County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 761,
+   "name": "Oneida",
+   "first": 2015,
+   "last": 2025,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 670,
+   "name": "Overton County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 401,
+   "name": "Paris",
+   "first": 2015,
+   "last": 2025,
+   "metrics": [
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 680,
+   "name": "Perry County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 690,
+   "name": "Pickett County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 700,
+   "name": "Polk County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 710,
+   "name": "Putnam County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 720,
+   "name": "Rhea County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 581,
+   "name": "Richard City",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 730,
+   "name": "Roane County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 740,
+   "name": "Robertson County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 371,
+   "name": "Rogersville",
+   "first": 2015,
+   "last": 2025,
+   "metrics": [
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 750,
+   "name": "Rutherford County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 760,
+   "name": "Scott County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 770,
+   "name": "Sequatchie County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 780,
+   "name": "Sevier County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 800,
+   "name": "Smith County",
+   "first": 2015,
+   "last": 2025,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 95,
+   "name": "South Carroll",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 810,
+   "name": "Stewart County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 820,
+   "name": "Sullivan County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 830,
+   "name": "Sumner County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 621,
+   "name": "Sweetwater",
+   "first": 2015,
+   "last": 2025,
+   "metrics": [
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 987,
+   "name": "Tennessee Public Charter School Commission",
+   "first": 2022,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 963,
+   "name": "Tennessee School for Blind",
+   "first": 2015,
+   "last": 2025,
+   "metrics": [
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 964,
+   "name": "Tennessee Schools for the Deaf",
+   "first": 2015,
+   "last": 2025,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 986,
+   "name": "Tennessee State Board of Education",
+   "first": 2018,
+   "last": 2021,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 840,
+   "name": "Tipton County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 273,
+   "name": "Trenton",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 850,
+   "name": "Trousdale County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 162,
+   "name": "Tullahoma",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 860,
+   "name": "Unicoi County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 661,
+   "name": "Union City",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 870,
+   "name": "Union County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 988,
+   "name": "University Schools",
+   "first": 2025,
+   "last": 2026,
+   "metrics": [
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 880,
+   "name": "Van Buren County",
+   "first": 2015,
+   "last": 2025,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 890,
+   "name": "Warren County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 900,
+   "name": "Washington County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 910,
+   "name": "Wayne County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 920,
+   "name": "Weakley County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 97,
+   "name": "West Carroll Sp Dist",
+   "first": 2015,
+   "last": 2025,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 960,
+   "name": "West Tennessee School for the Deaf",
+   "first": 2018,
+   "last": 2025,
+   "metrics": [
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "math_3_8"
+   ]
+  },
+  {
+   "id": 930,
+   "name": "White County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 940,
+   "name": "Williamson County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  },
+  {
+   "id": 950,
+   "name": "Wilson County",
+   "first": 2015,
+   "last": 2026,
+   "metrics": [
+    "act_composite",
+    "chronic_absent",
+    "ela_3_8",
+    "enrollment",
+    "grad_rate",
+    "math_3_8",
+    "tvaas"
+   ]
+  }
+ ]
+}
